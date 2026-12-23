@@ -24,26 +24,26 @@ Official open-source **three-layer execution framework**, **read-only pretrained
 
 ---
 
-## Live 3D Rollout Demonstrations
+## Supplementary Videos & Live 3D Demonstrations
 
-All animations below are generated directly from our trained SH-MARL policy (`checkpoints/shmarl_actor.pt`) executing closed-loop in the 3-DOF Fossen marine simulator with real-time HGAT attention weights and COLREGs-CBF-QP safety filtering:
+All five animations below correspond directly to **Supplementary Videos S1–S5** in our paper (5x playback acceleration, rendered from the 3-DOF planar simulator with real-time HGAT attention weights and COLREGs-CBF-QP safety filtering):
 
-### Full 4-Phase Integrated Mission (`1.8x` Rough Sea: COLREGs + Strait Contraction + Feint/Flank Interception + Fault Self-Healing)
+### Video S1: Full 4-Phase Integrated Escort (`1.8x` Sea: COLREGs + Strait Contraction + Feint/Flank Interception + Fault Recovery)
 <p align="center">
-  <img src="assets/demos/demo_3d_complex_escort.gif" width="82%" alt="Full 4-Phase Integrated Cooperative Escort Demo"/>
+  <img src="assets/demos/Video_S1_Integrated_Escort.gif" width="82%" alt="Video S1: Integrated Escort"/>
 </p>
 
-### Specialized Stress & Generalization Scenarios
+### Videos S2–S5: Specialized Stress, Scaling & Fault-Recovery Evaluations
 
-| 1. 3-Way Coordinated Ambush & COLREGs (`2.0x` Sea, `N=4`) | 2. Zero-Shot Fleet Scaling (`N=8`, Trained on `N=4` Only) |
+| Video S2: Coordinated 3-Way Ambush & COLREGs (`2.0x` Sea, `N=4`) | Video S3: Zero-Shot Fleet Scaling (`N=8`, Trained on `N=4`) |
 | :---: | :---: |
-| ![3-Way Ambush](assets/demos/demo_3d_1_3way_ambush_colregs.gif) | ![Zero-Shot N=8](assets/demos/demo_3d_2_zeroshot_N8_fleet.gif) |
+| ![Video S2](assets/demos/Video_S2_Coordinated_Ambush.gif) | ![Video S3](assets/demos/Video_S3_ZeroShot_N8.gif) |
 | **0 collisions, 0 breaches, 3/3 intruders intercepted** | **0 collisions, 0 breaches, 2/2 intercepted (zero-shot `N=8`)** |
 
-| 3. Extreme `3.0x` Rough Sea & Narrow Reef Strait (`N=4`) | 4. Single-USV Fault Self-Healing (`t = 45 s`, `N=4 -> 3`) |
+| Video S4: Amplified `3.0x` Disturbance Narrow Strait (`N=4`) | Video S5: Single-USV Fault Recovery (`t = 45 s`, Same Trajectory as Fig. 5) |
 | :---: | :---: |
-| ![Extreme 3x Strait](assets/demos/demo_3d_3_extreme_3x_strait.gif) | ![Fault Self-Healing](assets/demos/demo_3d_4_fault_self_healing.gif) |
-| **Adaptive ring contraction under `3.0x` waves, 0 collisions** | **Autonomous blind-sector healing from `188°` toward `120°`** |
+| ![Video S4](assets/demos/Video_S4_Disturbance_Strait.gif) | ![Video S5](assets/demos/Video_S5_Fault_Recovery.gif) |
+| **Adaptive ring contraction under `3.0x` waves, 0 collisions** | **Exact replay of Fig. 5 (`100° -> 188° -> 125°` autonomous healing)** |
 
 ---
 
@@ -51,7 +51,7 @@ All animations below are generated directly from our trained SH-MARL policy (`ch
 
 ```text
 SH-MARL-Escort-OpenSource/
-├── assets/demos/                    # 5 live 3D rollout demo GIFs
+├── assets/demos/                    # Supplementary Videos S1-S5 (lightweight GIFs)
 ├── checkpoints/
 │   └── shmarl_actor.pt              # Read-only pretrained DecentralizedHGATActor weights (trained on N=4)
 ├── configs/
