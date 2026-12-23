@@ -1,0 +1,10 @@
+Sea_State_Scale,Variant,ESR_pct,Collision_Rate_pct
+1.0,SH-MARL (NDO-SMC),100.0,0.0
+1.0,w/o NDO (Pure SMC),100.0,0.0
+1.0,End-to-End RL,90.62,9.38
+2.0,SH-MARL (NDO-SMC),96.88,0.0
+2.0,w/o NDO (Pure SMC),93.75,0.0
+2.0,End-to-End RL,87.5,12.5
+3.0,SH-MARL (NDO-SMC),100.0,0.0
+3.0,w/o NDO (Pure SMC),96.88,0.0
+3.0,End-to-End RL,93.75,6.25

@@ -1,0 +1,84 @@
+# ==============================================================================
+# SH-MARL Open-Source Inference & Evaluation Configuration
+# Units: meters (m), seconds (s), radians (rad), Newtons (N), N*m
+# Note: Training hyperparameters, reward shaping weights, and curriculum
+#       schedules are intentionally decoupled from this evaluation template.
+# ==============================================================================
+
+sim:
+  dt_ctrl: 0.1           # Low-level control & dynamics step (10 Hz)
+  n_sub: 5               # Sub-steps per upper-layer RL tick (2 Hz)
+  horizon: 300           # RL steps per episode (150 s)
+  n_escort: 4            # Default escort fleet size (supports zero-shot N=3..8)
+
+usv:                     # 3-DOF underactuated Fossen marine craft parameters
+  m11: 120.0
+  m22: 180.0
+  m33: 160.0
+  d_u: 35.0
+  d_uu: 12.0
+  d_v: 120.0
+  d_vv: 40.0
+  d_r: 60.0
+  d_rr: 20.0
+  tau_u_min: -800.0
+  tau_u_max: 1500.0
+  tau_r_max: 1200.0
+  u_min: 0.0
+  u_max: 6.0
+  r_max: 0.5
+  l_hand: 1.5            # Bow-offset hand-point distance
+  R_usv: 2.5             # Hull envelope radius
+
+ctrl:                    # Lower-layer NDO-SMC tracking controller
+  K_o: [4.0, 4.0]
+  Lam: [1.0, 1.0]
+  K1: [3.0, 4.0]
+  K2: [0.5, 0.5]
+  phi_s: 0.1
+  tau_f: 0.2
+  int_max: 2.0
+
+cbf:                     # Middle-layer Hand-Point COLREGs-CBF-QP safety filter
+  every: 1               # Solve CBF-QP at every 10 Hz sub-step
+  gamma: 0.85            # Class-K barrier gain
+  eps_tr: 0.34           # Tracking error robustness margin
+  q_u: 1.0
+  q_r: 4.0
+  margin: 3.3            # Additional static/dynamic hull safety margin
+  act_range: 52.0        # Hard barrier activation range
+  colregs_act_range: 112.0  # Soft COLREGs barrier activation range
+  n_obs_cbf: 4           # Nearest static reefs included in CBF-QP
+  colregs_rho: 23.0      # COLREGs half-plane compliance width
+  colregs_D: 118.0       # COLREGs encounter detection range
+
+scene:                   # Maritime cooperative escort environment specs
+  R_vip: 25.0            # VIP core protection zone radius
+  R_vip_phys: 8.0        # VIP physical hull radius
+  d_safe_vip: 16.5       # Safe hand-point clearance to VIP center
+  R_esc_min: 22.0        # Minimum adaptive escort radius
+  R_esc_nom: 45.0        # Nominal escort ring radius
+  d_buf: 8.0             # Reef buffer for adaptive radius contraction
+  R_alert: 95.0          # Intruder alert radius around VIP
+  R_sens: 65.0           # Local radar sensing radius (Dec-POMDP)
+  R_comm: 75.0           # Inter-USV communication radius
+  vip_speed: [1.5, 2.3]
+  n_obs_max: 24
+  n_obs_obs: 6           # Nearest static reefs in local graph observation
+  n_intr_max: 3
+  n_traf_max: 2
+  R_intr: 3.0
+  R_traf: 4.0
+  intr_speed: [3.2, 4.0]
+  traf_speed: [2.5, 3.5]
+  R_block: 16.5          # Forward-cone interception radius
+  R_deter: 12.0          # Omnidirectional close-range deterrence radius
+  block_time: 1.4        # Sustained deterrence duration for repulsion (s)
+  channel_width: [62.0, 82.0]
+
+model:                   # Upper-layer 5-type HGAT policy topology
+  self_dim: 23
+  entity_dim: 11
+  d_model: 64
+  heads: 4
+  d_head: 32

@@ -1,0 +1,8 @@
+Method,ESR_pct,Collision_Rate_pct,Breach_Rate_pct,MMAG_deg,Radial_Error_m
+SH-MARL (Ours),95.7,0.39,4.3,22.02,1.73
+LF-APF,30.86,0.78,69.14,11.84,3.73
+IPPO,89.06,0.78,10.16,27.33,4.66
+MAPPO (w/o HGAT),91.02,1.17,8.59,27.69,4.18
+w/o CBF,81.25,14.06,5.47,15.84,2.46
+w/o Curriculum,93.36,0.39,6.25,22.92,4.45
+End-to-End RL,70.7,28.52,6.25,12.26,2.65
