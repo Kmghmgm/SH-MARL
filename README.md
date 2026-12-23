@@ -8,10 +8,6 @@ Official open-source **three-layer execution framework**, **read-only pretrained
 
 ## Overview
 
-<p align="center">
-  <img src="assets/fig_3d_styleA_ocean.png" width="88%" alt="3D Maritime Cooperative Escort Visualization"/>
-</p>
-
 **SH-MARL** decouples multi-USV cooperative escorting in cluttered and adversarial maritime environments into three cascaded, multi-rate layers:
 
 1. **Upper Layer (2 Hz — HGAT Tactical Planner)**: A type-aware 5-class Heterogeneous Graph Attention Network (`HGATEncoder` + `DecentralizedHGATActor`) operating over variable-length local entity neighborhoods, enabling permutation-invariant coordination, autonomous gap self-healing, and zero-shot generalization across fleet sizes ($N \in \{3, 4, 5, 6, 8\}$).
@@ -47,7 +43,7 @@ All animations below are generated directly from our trained SH-MARL policy (`ch
 
 ```text
 SH-MARL-Escort-OpenSource/
-├── assets/                          # 3D maritime panorama & 5 live 3D demo GIFs
+├── assets/demos/                    # 5 live 3D rollout demo GIFs
 ├── checkpoints/
 │   └── shmarl_actor.pt              # Read-only pretrained DecentralizedHGATActor weights (trained on N=4)
 ├── configs/
