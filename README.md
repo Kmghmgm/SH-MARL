@@ -24,11 +24,27 @@ Official open-source **three-layer execution framework**, **read-only pretrained
 
 ---
 
+## Live 3D Rollout Demonstrations
+
+All animations below are generated directly from our trained SH-MARL policy (`checkpoints/shmarl_actor.pt`) executing closed-loop in the 3-DOF Fossen marine simulator with real-time HGAT attention weights and COLREGs-CBF-QP safety filtering:
+
+| 1. 3-Way Coordinated Ambush & COLREGs (`2.0x` Sea, `N=4`) | 2. Zero-Shot Fleet Scaling (`N=8`, Trained on `N=4` Only) |
+| :---: | :---: |
+| ![3-Way Ambush](assets/demos/demo_3d_1_3way_ambush_colregs.gif) | ![Zero-Shot N=8](assets/demos/demo_3d_2_zeroshot_N8_fleet.gif) |
+| **0 collisions, 0 breaches, 3/3 intruders intercepted** | **0 collisions, 0 breaches, 2/2 intercepted (zero-shot `N=8`)** |
+
+| 3. Extreme `3.0x` Rough Sea & Narrow Reef Strait (`N=4`) | 4. Single-USV Fault Self-Healing (`t = 45 s`, `N=4 -> 3`) |
+| :---: | :---: |
+| ![Extreme 3x Strait](assets/demos/demo_3d_3_extreme_3x_strait.gif) | ![Fault Self-Healing](assets/demos/demo_3d_4_fault_self_healing.gif) |
+| **Adaptive ring contraction under `3.0x` waves, 0 collisions** | **Autonomous blind-sector healing from `188°` toward `120°`** |
+
+---
+
 ## Repository Structure
 
 ```text
 SH-MARL-Escort-OpenSource/
-├── assets/                          # Architecture diagram & 3D maritime panorama
+├── assets/                          # Architecture diagram, 3D panorama & 4 live 3D demo GIFs
 ├── checkpoints/
 │   └── shmarl_actor.pt              # Read-only pretrained DecentralizedHGATActor weights (trained on N=4)
 ├── configs/
