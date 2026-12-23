@@ -9,10 +9,6 @@ Official open-source **three-layer execution framework**, **read-only pretrained
 ## Overview
 
 <p align="center">
-  <img src="assets/fig0_shmarl_architecture.png" width="95%" alt="SH-MARL Three-Layer Architecture"/>
-</p>
-
-<p align="center">
   <img src="assets/fig_3d_styleA_ocean.png" width="88%" alt="3D Maritime Cooperative Escort Visualization"/>
 </p>
 
@@ -44,7 +40,7 @@ All animations below are generated directly from our trained SH-MARL policy (`ch
 
 ```text
 SH-MARL-Escort-OpenSource/
-├── assets/                          # Architecture diagram, 3D panorama & 4 live 3D demo GIFs
+├── assets/                          # 3D maritime panorama & 4 live 3D demo GIFs
 ├── checkpoints/
 │   └── shmarl_actor.pt              # Read-only pretrained DecentralizedHGATActor weights (trained on N=4)
 ├── configs/
