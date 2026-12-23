@@ -1,4 +1,4 @@
-# SH-MARL: Safe Hierarchical Multi-Agent Reinforcement Learning for Cooperative Escort of Underactuated USVs
+# SH-MARL: Heterogeneous Graph-Guided Safe Hierarchical MARL with COLREGs-Aware Control Barrier Functions for Multi-USV Escort
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
@@ -10,7 +10,7 @@
 
 Official open-source **three-layer execution framework**, **read-only pretrained HGAT policy weights**, **live evaluation demo**, and **benchmark evaluation datasets** accompanying the paper:
 
-> **Safe Hierarchical Multi-Agent Reinforcement Learning for Cooperative Escort of Underactuated USVs in Complex Maritime Environments**
+> **Heterogeneous Graph-Guided Safe Hierarchical MARL with COLREGs-Aware Control Barrier Functions for Multi-USV Escort**
 
 ---
 
@@ -149,9 +149,9 @@ If you find this framework, pretrained model, or benchmark dataset useful in you
 
 ```bibtex
 @article{shmarl_usv_escort,
-  title   = {Safe Hierarchical Multi-Agent Reinforcement Learning for Cooperative Escort of Underactuated USVs in Complex Maritime Environments},
+  title   = {Heterogeneous Graph-Guided Safe Hierarchical MARL with COLREGs-Aware Control Barrier Functions for Multi-USV Escort},
   author  = {Chuheng Song and Yingjie Deng and Weidong Zhang and Yifei Xu},
-  journal = {IEEE Transactions},
+  journal = {IEEE Transactions on Intelligent Transportation Systems},
   year    = {2026}
 }
 ```
