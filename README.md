@@ -1,5 +1,13 @@
 # SH-MARL: Safe Hierarchical Multi-Agent Reinforcement Learning for Cooperative Escort of Underactuated USVs
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/>
+  <img src="https://img.shields.io/badge/Control-COLREGs--CBF--QP%20%2B%20NDO--SMC-0B5ED7?style=flat-square" alt="Safe Control"/>
+  <img src="https://img.shields.io/badge/Scalability-Zero--Shot%20N%3D3..8-16A085?style=flat-square" alt="Zero-Shot Scalability"/>
+  <img src="https://img.shields.io/badge/License-MIT-2ECC71?style=flat-square" alt="MIT License"/>
+</p>
+
 Official open-source **three-layer execution framework**, **read-only pretrained HGAT policy weights**, **live evaluation demo**, and **benchmark evaluation datasets** accompanying the paper:
 
 > **Safe Hierarchical Multi-Agent Reinforcement Learning for Cooperative Escort of Underactuated USVs in Complex Maritime Environments**
@@ -89,6 +97,12 @@ python scripts/eval_demo.py
 python scripts/visualize_csv_results.py
 ```
 
+<p align="center">
+  <img src="reproduced_plots/live_eval_demo.png" width="94%" alt="Live Closed-Loop Evaluation Demo Output"/>
+  <br/>
+  <em>Output generated live by <code>python scripts/eval_demo.py</code> using <code>checkpoints/shmarl_actor.pt</code> (narrow strait contraction, fault self-healing, and zero-shot N=4/8 evaluation).</em>
+</p>
+
 ---
 
 ## Key Benchmark Highlights (from `data/*.csv`)
@@ -104,6 +118,10 @@ python scripts/visualize_csv_results.py
 | End-to-End RL | 70.7 | 28.52 | 6.25 | 12.26 | 2.65 |
 | LF-APF | 30.86 | 0.78 | 69.14 | 11.84 | 3.73 |
 
+<p align="center">
+  <img src="assets/fig3_comparison_ablation.png" width="95%" alt="256-Scenario Comparison and Ablation Results"/>
+</p>
+
 ### 2. Extreme 3-Way Coordinated Ambush Stress Test (`64` Scenarios)
 | Method | ESR (↑, %) | VIP Breach (↓, %) | Interception Rate (↑, %) | MMAG (↓, deg) | Radial Err (↓, m) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -118,6 +136,10 @@ python scripts/visualize_csv_results.py
 - **Escalating Sea States (`1x-3x`)**: Sustains **100% / 96.9% / 100% ESR** with **0.0% collisions**, reducing steady-state surge tracking error by **70.1%** (`0.0101 m/s` vs. `0.0338 m/s`) under $3\times$ disturbances.
 - **Single-USV Propulsion Failure (`t = 45 s`)**: Autonomously closes the $188^\circ$ defense gap down to **$125^\circ$** within $25~\mathrm{s}$ (approaching the $120^\circ$ theoretical optimum), compared to LF-APF's permanent $180^\circ$ vulnerability.
 - **Zero-Shot Fleet Scalability & CPU Runtime**: Generalizes directly from $N=4$ to $N \in \{3, 4, 5, 6, 8\}$ with **91.4%–97.7% ESR**, requiring only **2.12 ms (`N=4`) – 2.29 ms (`N=8`)** worst-tick CPU time (**< 2.3%** of the `100 ms` control cycle).
+
+<p align="center">
+  <img src="reproduced_plots/shmarl_benchmark_dashboard.png" width="90%" alt="Benchmark Summary Dashboard"/>
+</p>
 
 ---
 
