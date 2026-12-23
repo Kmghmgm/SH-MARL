@@ -24,6 +24,13 @@ Official open-source **three-layer execution framework**, **read-only pretrained
 
 All animations below are generated directly from our trained SH-MARL policy (`checkpoints/shmarl_actor.pt`) executing closed-loop in the 3-DOF Fossen marine simulator with real-time HGAT attention weights and COLREGs-CBF-QP safety filtering:
 
+### Full 4-Phase Integrated Mission (`1.8x` Rough Sea: COLREGs + Strait Contraction + Feint/Flank Interception + Fault Self-Healing)
+<p align="center">
+  <img src="assets/demos/demo_3d_complex_escort.gif" width="82%" alt="Full 4-Phase Integrated Cooperative Escort Demo"/>
+</p>
+
+### Specialized Stress & Generalization Scenarios
+
 | 1. 3-Way Coordinated Ambush & COLREGs (`2.0x` Sea, `N=4`) | 2. Zero-Shot Fleet Scaling (`N=8`, Trained on `N=4` Only) |
 | :---: | :---: |
 | ![3-Way Ambush](assets/demos/demo_3d_1_3way_ambush_colregs.gif) | ![Zero-Shot N=8](assets/demos/demo_3d_2_zeroshot_N8_fleet.gif) |
@@ -40,7 +47,7 @@ All animations below are generated directly from our trained SH-MARL policy (`ch
 
 ```text
 SH-MARL-Escort-OpenSource/
-├── assets/                          # 3D maritime panorama & 4 live 3D demo GIFs
+├── assets/                          # 3D maritime panorama & 5 live 3D demo GIFs
 ├── checkpoints/
 │   └── shmarl_actor.pt              # Read-only pretrained DecentralizedHGATActor weights (trained on N=4)
 ├── configs/
